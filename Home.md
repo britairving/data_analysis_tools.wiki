@@ -18,4 +18,7 @@ Script to manually QC data in timeseries format. Useful for any timeseries data 
 gsw_rho.m adapted to pass through pressure, temperature, and practical salinity (must be in specific data structure format). If uncertainties are passed through, calls gsw_errorprop_irving.m
 
 ### gsw_errorprop_irving.m 
-Calculate uncertainties for TEOS-10 potential temperature (pt), conservative temperature (CT), absolute salinity (SA), and density (rho) using the error propagation equations from Dai & Zhang 2018. [Dai, H., & Zhang, X. (2018). Uncertainties in climatologicalseawater density calculations.Journalof Geophysical Research: Oceans,123,2192–2212. https:././doi.org./10.1002./2017JC013427.]
+Calculate uncertainties for TEOS-10 potential temperature (pt), conservative temperature (CT), absolute salinity (SA), and density (rho) using the error propagation equations from Dai & Zhang 2018. 
+[Dai & Zhang 2018
+[Dai, H., & Zhang, X. (2018). Uncertainties in climatological seawater density calculations. Journal of Geophysical Research: Oceans, 123, 2192–2212. https://doi.org/10.1002/2017JC013427](https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1002/2017JC013427)
+https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1002/2017JC013427
