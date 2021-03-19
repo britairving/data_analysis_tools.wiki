@@ -32,34 +32,38 @@ _Examples of a plots that the user looks at to select in-situ discrete samples u
 
 I've included a template (Mooring_CalibrationSamples_template.xlsx) to help you utilize this script. Code to red in file:
 
-`%% 6 | Read calibration cast information`
-`limit = 1; `
-`day_int = 5;`
-`rcfgs = detectImportOptions(PATH_TO_XLSX_CALFILE,'sheet','CalibrationSampleData','DatetimeType','text');`
-`rcfgs.VariableUnitsRange = 'A2';`
-`rcfgs.VariableTypes{3} = 'datetime'; % HH:MM:SS`
-`idx_dble = find(strcmp(rcfgs.VariableNames,'DepSM'),1):find(strcmp(rcfgs.VariableNames,'Comments'),1);`
-`rcfgs.VariableTypes(idx_dble) = {'double'};`
-`cfg.calcasts = readtable(cfg.path.calfile,rcfgs);`
-`cfg.calcasts.Time = datestr(cfg.calcasts.Time,'HH:MM:SS');`
-`cfg.calcasts.dnum = datenum(strcat(num2str(cfg.calcasts.Date),cfg.calcasts.Time),'yyyymmddHH:MM:SS');`
-`cfg.calcasts.dstr = datestr(cfg.calcasts.dnum);`
-`cfg.calcasts.dtime = datetime(cfg.calcasts.dnum,'ConvertFrom','datenum');`
-`cfg.calcasts.density = sw_dens(cfg.calcasts.Salinity,cfg.calcasts.Temp,cfg.calcasts.Pressure);`
-`%% Pull out nearby casts within +/- day_int`
-`if limit`
-  `idx_between = isbetween(cfg.calcasts.dtime,cfg.mooring.deploydate-day_int,cfg.mooring.recoverdate+day_int);`
-  `cfg.calcasts = cfg.calcasts(idx_between,:);`
-`end`
+```
 
-`%% Add unique identifier by combining cruise and station name`
-`% In case cruises have the same station name, combine them.`
-`cfg.calcasts.cruise_station = strcat(cfg.calcasts.CRUISE,'_',cfg.calcasts.StationID);`
-`% Replace all miscellaneous characters`
-`cfg.calcasts.cruise_station = strrep(cfg.calcasts.cruise_station,'-','_');`
-`cfg.calcasts.cruise_station = strrep(cfg.calcasts.cruise_station,' ','');`
-`cfg.calcasts.cruise_station = strrep(cfg.calcasts.cruise_station,'.','_');`
-`cfg.calcasts.cruise_station = strrep(cfg.calcasts.cruise_station,'/','_');`
+%% Read calibration cast information from excel file.
+% This code assumes column names are the same as in Mooring_CalibrationSamples_template.xlsx
+limit = 1; 
+day_int = 5;
+rcfgs = detectImportOptions(cfg.path.calfile,'sheet','CalibrationSampleData','DatetimeType','text');
+rcfgs.VariableUnitsRange = 'A2';
+rcfgs.VariableTypes{3} = 'datetime'; % HH:MM:SS
+idx_dble = find(strcmp(rcfgs.VariableNames,'DepSM'),1):find(strcmp(rcfgs.VariableNames,'Comments'),1);
+rcfgs.VariableTypes(idx_dble) = {'double'};
+cfg.calcasts = readtable(cfg.path.calfile,rcfgs);
+cfg.calcasts.Time = datestr(cfg.calcasts.Time,'HH:MM:SS');
+cfg.calcasts.dnum = datenum(strcat(num2str(cfg.calcasts.Date),cfg.calcasts.Time),'yyyymmddHH:MM:SS');
+cfg.calcasts.dstr = datestr(cfg.calcasts.dnum);
+cfg.calcasts.dtime = datetime(cfg.calcasts.dnum,'ConvertFrom','datenum');
+cfg.calcasts.density = sw_dens(cfg.calcasts.Salinity,cfg.calcasts.Temp,cfg.calcasts.Pressure);
+%% Pull out nearby casts within +/- day_int
+if limit
+  idx_between = isbetween(cfg.calcasts.dtime,cfg.mooring.deploydate-day_int,cfg.mooring.recoverdate+day_int);
+  cfg.calcasts = cfg.calcasts(idx_between,:);
+end
+
+%% Add unique identifier by combining cruise and station name
+% In case cruises have the same station name, combine them.
+cfg.calcasts.cruise_station = strcat(cfg.calcasts.CRUISE,'_',cfg.calcasts.StationID);
+% Replace all miscellaneous characters
+cfg.calcasts.cruise_station = strrep(cfg.calcasts.cruise_station,'-','_');
+cfg.calcasts.cruise_station = strrep(cfg.calcasts.cruise_station,' ','');
+cfg.calcasts.cruise_station = strrep(cfg.calcasts.cruise_station,'.','_');
+cfg.calcasts.cruise_station = strrep(cfg.calcasts.cruise_station,'/','_');
+```
 
 
 ***
