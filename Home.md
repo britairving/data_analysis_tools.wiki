@@ -1,6 +1,6 @@
 Welcome to the data_analysis_tools wiki!
 
-# MATLAB functions useful in many applications
+# MATLAB functions useful in various applications
  
 ### makefig.m 
 utility script used to create standard figure. Figure characteristics can easily be set such as position, fontsize, fontname, etc.
@@ -26,8 +26,8 @@ Calculate uncertainties for TEOS-10 potential temperature (pt), conservative tem
 Discrete bottle samples collected in-situ are used to calculate absolute offsets and correct for sensor drift. Ideally, in-situ discrete samples would be taken throughout the deployment at the exact location and depth of the sensor. The next best scenario is in-situ discrete bottle samples collected at the time of deployment and recovery at the exact location and depth of the sensor. The reality often does not meet our best case scenarios. Since moorings are often deployed on ships of opportunity where sampling equipment, personnel, and time are limited, discrete samples can be few and far between. The availability of in-situ discrete samples for calibration is further reduced in the Arctic where seasonal sea ice and remoteness limit ship activity. 
 
 In this toolbox, available in-situ discrete samples have been combined into a single table that is read into MATLAB. Loose criteria to match discrete samples in time and space with moored data are used to select which discrete samples are available, and then the user chooses whether to use any of the available discrete samples to correct the moored sensor data.  CTD cast data and all available discrete samples are plotted to aid the user in selected calibration points. The user can choose 1) select a single discrete sample, 2) interpolate discrete samples to sensor depth, or 3) average of multiple discrete samples to use as calibration point. 
-![](https://github.alaska.edu/bkirving/SUNA_Nitrate_processing/blob/master/wiki_plots/CEO_2018_discretebottle_comparison1.png)
-![](https://github.alaska.edu/bkirving/SUNA_Nitrate_processing/blob/master/wiki_plots/CEO_2018_discretebottle_comparison2.png)
+![](https://github.com/britairving/data_analysis_tools/blob/master/figures/CEO_2018_discretebottle_comparison1.png)
+![](https://github.com/britairving/data_analysis_tools/blob/master/figures/CEO_2018_discretebottle_comparison2.png)
 _Examples of a plots that the user looks at to select in-situ discrete samples used for calibration points. Density and salinity are shown to see if water mass characteristics are the same as those sampled by the moored sensor._
 
 
