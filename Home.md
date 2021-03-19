@@ -30,10 +30,10 @@ In this toolbox, available in-situ discrete samples have been combined into a si
 ![](https://github.com/britairving/data_analysis_tools/blob/master/figures/CEO_2018_discretebottle_comparison2.png)
 _Examples of a plots that the user looks at to select in-situ discrete samples used for calibration points. Density and salinity are shown to see if water mass characteristics are the same as those sampled by the moored sensor._
 
-I've included a template (Mooring_CalibrationSamples_template.xlsx) to help you utilize this script. Code to red in file:
+I've included a template (Mooring_CalibrationSamples_template.xlsx) to help you utilize this script. 
+Code to read in file:
 
 ```
-
 %% Read calibration cast information from excel file.
 % This code assumes column names are the same as in Mooring_CalibrationSamples_template.xlsx
 limit = 1; 
